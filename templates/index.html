@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Fake Job Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🚀 AI Fake Job Detection</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <textarea name="job_desc" placeholder="Enter job description..."></textarea>
+        <br><br>
+        <input type="file" name="file">
+        <br>
+        <button type="submit">🔍 Analyze</button>
+    </form>
+
+    {% if prediction %}
+    <div class="card {{ prediction }}">
+        <h2>{{ prediction }}</h2>
+        <p>Confidence: {{ confidence }}%</p>
+
+        <div class="progress">
+            <div class="progress-bar" style="width: {{ confidence }}%">
+                {{ confidence }}%
+            </div>
+        </div>
+
+        <p>🧠 {{ explanation }}</p>
+
+        <a href="/download?prediction={{ prediction }}&confidence={{ confidence }}">
+            <button>📥 Download Report</button>
+        </a>
+    </div>
+    {% endif %}
+
+    {% if pie_chart %}
+        <h2>📊 Pie Chart</h2>
+        <img src="{{ pie_chart }}" width="300">
+    {% endif %}
+
+    {% if bar_chart %}
+        <h2>📊 Bar Chart</h2>
+        <img src="{{ bar_chart }}" width="300">
+    {% endif %}
+
+</div>
+
+</body>
+</html>

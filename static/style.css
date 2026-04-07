@@ -1,0 +1,56 @@
+body {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    text-align: center;
+    font-family: Arial;
+}
+
+.container {
+    margin-top: 40px;
+    animation: fadeIn 1s;
+}
+
+textarea {
+    width: 60%;
+    height: 120px;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    border-radius: 10px;
+    background: gold;
+    cursor: pointer;
+}
+
+.card {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.FAKE {
+    background: red;
+}
+
+.REAL {
+    background: green;
+}
+
+.progress {
+    width: 60%;
+    background: white;
+    margin: auto;
+    border-radius: 10px;
+}
+
+.progress-bar {
+    background: black;
+    color: white;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
